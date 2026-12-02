@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -13,6 +14,9 @@ export function Contact() {
   const spydyHangRef = useRef<HTMLDivElement>(null);
 
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -74,7 +78,18 @@ export function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const subject = encodeURIComponent(`Portfolio Contact from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+    );
+
+    window.location.href = `mailto:sanjaikumarb2006@gmail.com?subject=${subject}&body=${body}`;
+
     setSubmitted(true);
+    setName("");
+    setEmail("");
+    setMessage("");
     setTimeout(() => {
       setSubmitted(false);
     }, 4000);
@@ -83,8 +98,8 @@ export function Contact() {
   const contactMethods = [
     {
       title: "Email",
-      value: "ksanjai427@gmail.com",
-      href: "mailto:ksanjai427@gmail.com",
+      value: "sanjaikumarb2006@gmail.com",
+      href: "mailto:sanjaikumarb2006@gmail.com",
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -92,21 +107,6 @@ export function Contact() {
             strokeLinejoin="round"
             strokeWidth={2}
             d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-          />
-        </svg>
-      ),
-    },
-    {
-      title: "Phone",
-      value: "+91 63822 72797",
-      href: "tel:+916382272797",
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
           />
         </svg>
       ),
@@ -147,7 +147,7 @@ export function Contact() {
       <div className="absolute bottom-0 left-0 pointer-events-none overflow-hidden z-0">
         <img
           ref={bgWebRef}
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Background Web"
           className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply -translate-x-1/4 translate-y-1/4"
         />
@@ -160,7 +160,7 @@ export function Contact() {
       >
         <div className="w-[2px] h-24 md:h-36 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
         <img
-          src="/assets/spydy_hang-Cac1gK30.png"
+          src={withBasePath("/assets/spydy_hang-Cac1gK30.png")}
           alt="Hanging Spider-Man"
           className="w-40 md:w-60 h-auto object-contain drop-shadow-2xl -mt-2"
         />
@@ -169,7 +169,7 @@ export function Contact() {
       {/* Title */}
       <div ref={titleRef} className="flex flex-col items-center text-center mb-10 z-10">
         <span className="text-[#a31515] font-bold uppercase text-[10px] md:text-xs tracking-[0.2em] mb-2 flex items-center gap-1.5">
-          <img src="/assets/spydy-DLbFrGCQ.png" alt="Spider" className="w-4 h-4 object-contain" />
+          <img src={withBasePath("/assets/spydy-DLbFrGCQ.png")} alt="Spider" className="w-4 h-4 object-contain" />
           Get In Touch
         </span>
         <h2
@@ -184,7 +184,7 @@ export function Contact() {
       {/* Contact Info Cards */}
       <div
         ref={infoCardsRef}
-        className="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8 z-10"
+        className="w-full max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-8 z-10"
       >
         {contactMethods.map((item, index) => (
           <a
@@ -220,10 +220,10 @@ export function Contact() {
               ✓
             </div>
             <h3 className="text-xl font-black uppercase tracking-tight text-gray-900 mb-2">
-              Message Sent!
+              Opening Mail Client!
             </h3>
             <p className="text-sm text-gray-600 font-medium">
-              Thanks for reaching out, Sanjai will get back to you shortly.
+              Your email app should open with your message pre-filled for Sanjai.
             </p>
           </div>
         ) : (
@@ -235,7 +235,10 @@ export function Contact() {
                 </label>
                 <input
                   required
+                  name="name"
                   type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="Peter Parker"
                   className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
                 />
@@ -246,7 +249,10 @@ export function Contact() {
                 </label>
                 <input
                   required
+                  name="email"
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="peter@stark.com"
                   className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all"
                 />
@@ -259,7 +265,10 @@ export function Contact() {
               </label>
               <textarea
                 required
+                name="message"
                 rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 placeholder="Let's build something amazing together..."
                 className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none"
               />

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { withBasePath } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,7 +34,7 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
         <a
-          href="/"
+          href={withBasePath("/")}
           className="text-white text-2xl font-black tracking-tighter italic uppercase group flex items-center"
         >
           <span className="text-red-600 drop-shadow-[0_0_10px_rgba(220,38,38,0.8)]">

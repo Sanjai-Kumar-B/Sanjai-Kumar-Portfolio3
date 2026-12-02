@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function Education() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -126,7 +127,7 @@ export function Education() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
         <img
           ref={bgWebRef}
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Background Web"
           className="w-[700px] h-[700px] object-contain opacity-[0.03] mix-blend-multiply"
         />

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { withBasePath } from "@/lib/utils";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -16,12 +17,12 @@ export function Hero() {
   const tween1Ref = useRef<gsap.core.Tween | null>(null);
   const tween2Ref = useRef<gsap.core.Tween | null>(null);
 
-  const coords = useRef({
-    x: typeof window !== "undefined" ? window.innerWidth / 2 : 500,
-    y: typeof window !== "undefined" ? window.innerHeight / 2 : 500,
+  const coordsRef = useRef({
+    x: 500,
+    y: 500,
     alpha: 1,
     size: 50,
-  }).current;
+  });
 
   const quickXRef = useRef<((value: number) => void) | null>(null);
   const quickYRef = useRef<((value: number) => void) | null>(null);
@@ -107,6 +108,10 @@ export function Hero() {
 
   // Interactive mask tracking mouse
   useEffect(() => {
+    const coords = coordsRef.current;
+    coords.x = window.innerWidth / 2;
+    coords.y = window.innerHeight / 2;
+
     quickXRef.current = gsap.quickTo(coords, "x", { duration: 0.3, ease: "power4.out" });
     quickYRef.current = gsap.quickTo(coords, "y", { duration: 0.3, ease: "power4.out" });
 
@@ -121,7 +126,7 @@ export function Hero() {
 
     gsap.ticker.add(updateMask);
     return () => gsap.ticker.remove(updateMask);
-  }, [coords]);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     quickXRef.current?.(e.clientX);
@@ -129,7 +134,7 @@ export function Hero() {
   };
 
   const handleMouseEnter = () => {
-    gsap.to(coords, {
+    gsap.to(coordsRef.current, {
       alpha: 0,
       size: 700,
       duration: 0.8,
@@ -139,7 +144,7 @@ export function Hero() {
   };
 
   const handleMouseLeave = () => {
-    gsap.to(coords, {
+    gsap.to(coordsRef.current, {
       alpha: 1,
       size: 50,
       duration: 1.2,
@@ -187,7 +192,7 @@ export function Hero() {
                 {item}
               </span>
               <img
-                src={index % 2 === 0 ? "/assets/spydy-DLbFrGCQ.png" : "/assets/web1-770H2sSx.png"}
+                src={withBasePath(index % 2 === 0 ? "/assets/spydy-DLbFrGCQ.png" : "/assets/web1-770H2sSx.png")}
                 alt="Separator"
                 className="mx-3 sm:mx-4 md:mx-6 h-5 sm:h-6 md:h-8 lg:h-10 w-auto object-contain shrink-0 drop-shadow-md"
               />
@@ -210,7 +215,7 @@ export function Hero() {
       >
         {/* Layer 1: Underneath Image */}
         <img
-          src="/assets/Spider-Man%20Suit%20Versus%20Classic%20Style-1--.png"
+          src={withBasePath("/assets/hero_img.png")}
           alt="Bottom Identity Layer"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-10"
         />
@@ -218,7 +223,7 @@ export function Hero() {
         {/* Layer 2: Masked Top Image */}
         <img
           ref={topMaskRef}
-          src="/assets/image-1-fYP2o7gg.png"
+          src={withBasePath("/assets/image-1-fYP2o7gg.png")}
           alt="Top Mask Layer"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-20"
           style={{ WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }}
@@ -227,12 +232,12 @@ export function Hero() {
         {/* Layer 3: Rotating Web Overlays */}
         <div ref={websRef} className="absolute inset-0 pointer-events-none z-[25] overflow-hidden">
           <img
-            src="/assets/web1-770H2sSx.png"
+            src={withBasePath("/assets/web1-770H2sSx.png")}
             alt="Spider Web Top"
             className="absolute top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 md:w-[400px] md:h-[400px] object-contain opacity-40 sm:opacity-50 -translate-x-1/4 -translate-y-1/4 mix-blend-multiply"
           />
           <img
-            src="/assets/web1-770H2sSx.png"
+            src={withBasePath("/assets/web1-770H2sSx.png")}
             alt="Spider Web Bottom"
             className="absolute bottom-0 right-0 w-52 h-52 sm:w-72 sm:h-72 md:w-[500px] md:h-[500px] object-contain opacity-40 sm:opacity-50 translate-x-1/4 translate-y-1/4 mix-blend-multiply"
           />

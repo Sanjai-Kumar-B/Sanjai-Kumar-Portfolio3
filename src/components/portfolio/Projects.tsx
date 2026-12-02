@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -77,20 +78,12 @@ export function Projects() {
 
   const projects = [
     {
-      title: "Resume Ranker",
-      subtitle: "AI-Powered ATS Analysis Platform",
+      title: "SAIL Java Management System",
+      subtitle: "Enterprise CRUD & Database Management",
       description:
-        "AI-powered resume screening and ranking platform featuring a React frontend and Flask backend for ATS-style resume analysis, keyword extraction, and automated candidate evaluation.",
-      tags: ["React.js", "Flask", "AI/ML", "Python", "NLP"],
-      link: "https://github.com/Sanjai-Kumar-B",
-    },
-    {
-      title: "Fake Website Detector",
-      subtitle: "Phishing Detection Machine Learning System",
-      description:
-        "Robust cybersecurity system detecting phishing and fraudulent websites using trained ML classifiers. Features real-time URL heuristic analysis and an intuitive user interface.",
-      tags: ["Python", "Flask", "Machine Learning", "Scikit-Learn"],
-      link: "https://github.com/Sanjai-Kumar-B",
+        "Java-based management system featuring full CRUD operations, transactional MySQL database integration, and an extensible OOP-based backend architecture.",
+      tags: ["Java", "MySQL", "OOP", "Database Design"],
+      link: "https://github.com/Sanjai-Kumar-B/SAIL_JAVA",
     },
     {
       title: "AI Eye Tracking System",
@@ -98,7 +91,7 @@ export function Projects() {
       description:
         "High-precision computer vision application for real-time gaze detection and pupil tracking, engineered specifically for accessibility and hands-free interaction applications.",
       tags: ["Python", "OpenCV", "Computer Vision", "AI"],
-      link: "https://github.com/Sanjai-Kumar-B",
+      link: "https://github.com/Sanjai-Kumar-B/Ai-Eye-Tracking",
     },
     {
       title: "Datathon CIT",
@@ -106,15 +99,23 @@ export function Projects() {
       description:
         "End-to-end dataset preprocessing, statistical visualization, and analytical reporting on complex datasets, delivering predictive insights for data-driven strategic decisions.",
       tags: ["Python", "Data Analytics", "Pandas", "Matplotlib"],
-      link: "https://github.com/Sanjai-Kumar-B",
+      link: "https://github.com/Sanjai-Kumar-B/Datathon-CIT",
     },
     {
-      title: "SAIL Java Management System",
-      subtitle: "Enterprise CRUD & Database Management",
+      title: "AttendX",
+      subtitle: "Academic Staff & Task Management Platform",
       description:
-        "Java-based management system featuring full CRUD operations, transactional MySQL database integration, and an extensible OOP-based backend architecture.",
-      tags: ["Java", "MySQL", "OOP", "Database Design"],
-      link: "https://github.com/Sanjai-Kumar-B",
+        "Built for Excel Engineering College to enable Heads of Department (HoDs) to assign academic and administrative tasks, monitor progress, and track staff work efficiently in one centralized workflow.",
+      tags: ["HoD Dashboard", "Staff Tracking", "Task Assignment", "Web App"],
+      link: "https://github.com/Sanjai-Kumar-B/AttendX",
+    },
+    {
+      title: "Employee Portal and Auto Call-Dialer",
+      subtitle: "Mobile-First Workforce & Calling Solution",
+      description:
+        "Mobile-optimized employee portal paired with an integrated auto call-dialer, enabling staff to manage lead queues, initiate sequential calls seamlessly on mobile devices, and log outreach outcomes in real time.",
+      tags: ["Mobile-First", "Employee Portal", "Auto Dialer", "Workflow Automation"],
+      link: "https://github.com/Sanjai-Kumar-B/salem-foundations-emp",
     },
   ];
 
@@ -128,7 +129,7 @@ export function Projects() {
       <div className="absolute top-0 right-0 pointer-events-none overflow-hidden z-0">
         <img
           ref={bgWebRef}
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Background Web"
           className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply translate-x-1/4 -translate-y-1/4"
         />
@@ -140,7 +141,7 @@ export function Projects() {
         className="absolute bottom-0 left-4 md:left-12 z-30 pointer-events-none"
       >
         <img
-          src="/assets/spydy_stand-BwBM-zCr.png"
+          src={withBasePath("/assets/spydy_stand-BwBM-zCr.png")}
           alt="Standing Spider-Man"
           className="w-32 md:w-48 h-auto object-contain drop-shadow-2xl"
         />

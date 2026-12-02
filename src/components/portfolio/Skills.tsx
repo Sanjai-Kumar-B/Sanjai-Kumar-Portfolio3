@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -87,7 +88,7 @@ export function Skills() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
         <img
           ref={bgWebRef}
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Background Web"
           className="w-[600px] h-[600px] md:w-[800px] md:h-[800px] object-contain opacity-[0.04] mix-blend-multiply"
         />
@@ -100,7 +101,7 @@ export function Skills() {
       >
         <div className="w-[2px] h-16 md:h-24 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
         <img
-          src="/assets/spydy_hang-Cac1gK30.png"
+          src={withBasePath("/assets/spydy_hang-Cac1gK30.png")}
           alt="Hanging Spider-Man"
           className="w-28 md:w-40 h-auto object-contain drop-shadow-lg -mt-2"
         />

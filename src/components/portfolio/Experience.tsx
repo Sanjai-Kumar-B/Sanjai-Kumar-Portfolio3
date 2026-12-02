@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function Experience() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -81,26 +82,6 @@ export function Experience() {
         "Hands-on web engineering focusing on modern frontend architecture, responsive design patterns, HTML5, CSS3, and modern JavaScript techniques.",
       badge: "Certified",
     },
-    {
-      role: "NIT Trichy Cybersecurity Hackathon",
-      org: "NIT Trichy",
-      location: "Trichy",
-      duration: "2025",
-      type: "Hackathon",
-      highlights:
-        "Engineered secure system architectures and rapid problem-solving prototypes in an intensive 24-hour competitive environment with cross-functional teammates.",
-      badge: "Competitor",
-    },
-    {
-      role: "Datathon Competition",
-      org: "Coimbatore Institute of Technology (CIT)",
-      location: "Coimbatore",
-      duration: "2025",
-      type: "Competition",
-      highlights:
-        "Conducted end-to-end dataset analysis, automated data preprocessing, statistical visualization, and machine learning insight generation for real-world scenarios.",
-      badge: "Competitor",
-    },
   ];
 
   return (
@@ -113,7 +94,7 @@ export function Experience() {
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
         <img
           ref={bgWebRef}
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Background Web"
           className="w-[700px] h-[700px] object-contain opacity-[0.03] mix-blend-multiply"
         />
@@ -128,7 +109,7 @@ export function Experience() {
           className="text-3xl md:text-5xl font-black tracking-tighter uppercase italic text-gray-900"
           style={{ textShadow: "2px 2px 0px #fca5a5" }}
         >
-          EXPERIENCE &amp; HACKATHONS.
+          EXPERIENCE.
         </h2>
         <div className="w-12 h-1 bg-[#a31515] mt-2 rounded-full" />
       </div>

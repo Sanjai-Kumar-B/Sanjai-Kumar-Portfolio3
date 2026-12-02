@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { withBasePath } from "@/lib/utils";
 
 export function About() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -155,7 +156,7 @@ export function About() {
       >
         <div className="w-[1px] h-[250px] md:h-[350px] bg-gradient-to-b from-transparent to-gray-300" />
         <img
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Hanging Web"
           className="bg-web-left w-64 h-64 md:w-96 md:h-96 object-contain -mt-12 opacity-[0.12] mix-blend-multiply"
         />
@@ -168,7 +169,7 @@ export function About() {
       >
         <div className="w-[1px] h-[200px] md:h-[300px] bg-gradient-to-b from-transparent to-gray-300" />
         <img
-          src="/assets/web1-770H2sSx.png"
+          src={withBasePath("/assets/web1-770H2sSx.png")}
           alt="Hanging Web"
           className="bg-web-right w-56 h-56 md:w-80 md:h-80 object-contain -mt-10 opacity-[0.12] mix-blend-multiply"
         />
@@ -183,7 +184,7 @@ export function About() {
               className="inline-flex items-center gap-2 text-[#a31515] font-bold uppercase text-xs md:text-sm tracking-[0.2em]"
             >
               <img
-                src="/assets/spydy-DLbFrGCQ.png"
+                src={withBasePath("/assets/spydy-DLbFrGCQ.png")}
                 alt="Spider"
                 className="w-5 h-5 object-contain drop-shadow-sm"
               />
@@ -220,16 +221,10 @@ export function About() {
           {/* Quick contact tags */}
           <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-gray-600 pt-1">
             <a
-              href="mailto:ksanjai427@gmail.com"
+              href="mailto:sanjaikumarb2006@gmail.com"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-lg hover:border-[#a31515] hover:text-[#a31515] transition-colors"
             >
-              <span>📧</span> ksanjai427@gmail.com
-            </a>
-            <a
-              href="tel:+916382272797"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-lg hover:border-[#a31515] hover:text-[#a31515] transition-colors"
-            >
-              <span>📱</span> +91 63822 72797
+              <span>📧</span> sanjaikumarb2006@gmail.com
             </a>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-lg">
               <span>📍</span> Tamil Nadu, India
@@ -258,25 +253,14 @@ export function About() {
           <div ref={photoFrameRef} className="flex flex-col items-center z-30 group">
             {/* Hanging Silk Thread */}
             <div className="w-[2px] h-[180px] md:h-[300px] bg-gradient-to-b from-transparent via-[#a31515]/60 to-[#a31515]" />
-            {/* Avatar Frame with Spider-Man Theme Emblem */}
-            <div className="glow-frame relative w-64 h-64 md:w-[320px] md:h-[320px] rounded-full border-[6px] border-[#a31515] p-3 bg-white shadow-2xl transition-transform duration-500 group-hover:scale-105 flex flex-col items-center justify-center text-center overflow-hidden">
-              <div className="w-full h-full rounded-full bg-gradient-to-br from-neutral-900 via-neutral-950 to-red-950 flex flex-col items-center justify-center p-6 text-white relative">
+            {/* Avatar Frame with Profile Photo */}
+            <div className="glow-frame relative w-64 h-64 md:w-[320px] md:h-[320px] rounded-full border-[6px] border-[#a31515] p-2 bg-white shadow-2xl transition-transform duration-500 group-hover:scale-105 flex items-center justify-center overflow-hidden">
+              <div className="w-full h-full rounded-full bg-neutral-950 overflow-hidden relative">
                 <img
-                  src="/assets/spydy-DLbFrGCQ.png"
-                  alt="Spider Emblem"
-                  className="w-20 h-20 object-contain drop-shadow-[0_0_15px_rgba(239,68,68,0.8)] mb-3 animate-pulse-slow"
+                  src={withBasePath("/assets/Spider-Man%20Suit%20Versus%20Classic%20Style-2.png")}
+                  alt="Sanjai Kumar B"
+                  className="w-full h-full object-cover object-top"
                 />
-                <h4 className="text-xl font-black uppercase tracking-tight text-white">
-                  SANJAI KUMAR B
-                </h4>
-                <p className="text-xs text-red-400 font-bold uppercase tracking-widest mt-1">
-                  Full Stack • AI/ML
-                </p>
-                <div className="mt-3 flex items-center gap-2 text-[11px] text-gray-400 font-medium">
-                  <span>B.Tech CSBS</span>
-                  <span>•</span>
-                  <span>CGPA 8.0</span>
-                </div>
               </div>
             </div>
           </div>
